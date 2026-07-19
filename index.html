@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>PivotDo - 你的个人待办管理助手</title>
+    <link rel="stylesheet" href="/src/index.css" />
+    <style>
+      
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div class="titlebar">
+        <span>📋PivotDo - 你的个人待办管理助手</span>
+        <div class="window-control">
+          <button id="close-btn" title="最小化到托盘" onclick="window.electronAPI.minimizeToTray()">-</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="sections">
+          <section class="todo-section" data-section="pending">
+            <div class="section-header">
+              <span>待办 <span class="count" id="pending-count">0</span></span>
+              <span class="chevron">▾</span>
+            </div>
+            <ul class="todo-list" id="pending-list"></ul>
+            <div class="empty-hint" id="pending-empty">还没有待办，下面添加一条吧 ✏️</div>
+          </section>
+          <section class="todo-section collapsed" data-section="completed">
+            <div class="section-header">
+              <span>已完成 <span class="count" id="completed-count">0</span></span>
+              <span class="chevron">▾</span>
+            </div>
+            <ul class="todo-list" id="completed-list"></ul>
+            <div class="empty-hint" id="completed-empty">暂无已完成的任务</div>
+          </section>
+        </div>
+        <div class="add-bar">
+          <span class="plus">＋</span>
+          <input id="add-input" type="text" placeholder="添加待办…（回车保存）" maxlength="200" />
+        </div>
+      </div>
+      <script type="module" src="/src/renderer.ts"></script>
+    </div>
+  </body>
+</html>

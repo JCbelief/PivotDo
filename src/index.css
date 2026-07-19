@@ -1,0 +1,212 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  background: rgba(60, 60, 60, 0.65);
+  backdrop-filter: blur(12px);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  -webkit-app-region: drag;
+}
+
+.titlebar {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  font-size: 17px;
+  color: #F0F4F8;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.window-control button {
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #F0F4F8;
+  -webkit-app-region: no-drag;
+}
+
+.window-control button:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+#close-btn:hover {
+  background: #e81123;
+  color: white;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 12px;
+  overflow: hidden;
+  -webkit-app-region: no-drag;
+}
+
+/* 可滚动的分区容器，底部添加栏固定不滚 */
+.sections {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 分区 */
+.todo-section {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 14px;
+  color: #f0f4f8;
+}
+
+.section-header .count {
+  display: inline-block;
+  min-width: 18px;
+  text-align: center;
+  margin-left: 4px;
+  padding: 0 6px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+
+.section-header .chevron {
+  font-size: 12px;
+  opacity: 0.7;
+  transition: transform 0.2s;
+}
+
+.todo-section.collapsed .chevron {
+  transform: rotate(-90deg);
+}
+
+.todo-section.collapsed .todo-list,
+.todo-section.collapsed .empty-hint {
+  display: none;
+}
+
+/* 列表 */
+.todo-list {
+  list-style: none;
+  padding: 0 6px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  color: #e8eef3;
+}
+
+.todo-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.todo-item input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.todo-item .text {
+  flex: 1;
+  word-break: break-all;
+}
+
+.todo-item.done .text {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.todo-item .del {
+  border: none;
+  background: transparent;
+  color: #ff6b6b;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0;
+  flex-shrink: 0;
+}
+
+.todo-item:hover .del {
+  opacity: 0.8;
+}
+
+/* 空状态提示 */
+.empty-hint {
+  padding: 4px 14px 10px;
+  font-size: 12px;
+  color: rgba(240, 244, 248, 0.5);
+}
+
+/* 底部常驻添加栏 */
+.add-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  flex-shrink: 0;
+  -webkit-app-region: no-drag;
+}
+
+.add-bar .plus {
+  color: #4fc3f7;
+  font-size: 16px;
+}
+
+.add-bar input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #f0f4f8;
+  font-size: 13px;
+  outline: none;
+}
+
+.add-bar input::placeholder {
+  color: rgba(240, 244, 248, 0.45);
+}

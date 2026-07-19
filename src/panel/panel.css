@@ -1,0 +1,324 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  background: rgba(60, 60, 60, 0.65);
+  backdrop-filter: blur(12px);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  -webkit-app-region: drag;
+}
+
+.titlebar {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  font-size: 17px;
+  color: #F0F4F8;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.window-control button {
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #F0F4F8;
+  -webkit-app-region: no-drag;
+}
+
+.window-control button:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+#close-btn:hover {
+  background: #e81123;
+  color: white;
+}
+
+.content {
+  flex: 1;
+  padding: 24px;
+  overflow: hidden;
+  -webkit-app-region: no-drag;
+  color: #F0F4F8;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 关于页面 */
+.about {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about p {
+  color: rgba(240, 244, 248, 0.8);
+  text-align: center;
+  line-height: 1.8;
+}
+
+.about .ver {
+  margin-top: 8px;
+  font-size: 12px;
+  color: rgba(240, 244, 248, 0.35);
+}
+
+/* 设置页面 */
+.settings {
+  width: 100%;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.form-row label {
+  color: rgba(240, 244, 248, 0.7);
+  font-size: 13px;
+}
+
+.form-row input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #F0F4F8;
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  width: 110px;
+  outline: none;
+  text-align: center;
+  -webkit-app-region: no-drag;
+}
+
+.form-row input:focus {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.apply-btn {
+  margin-top: 6px;
+  padding: 8px 0;
+  background: rgba(79, 195, 247, 0.2);
+  border: 1px solid rgba(79, 195, 247, 0.4);
+  color: #4fc3f7;
+  font-size: 13px;
+  border-radius: 4px;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.apply-btn:hover {
+  background: rgba(79, 195, 247, 0.3);
+}
+
+/* 日历页面：让父容器撑满、去掉居中 */
+.content.calendar-host {
+  padding: 0;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.calendar {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* 左栏：月历 */
+.cal-left {
+  width: 360px;
+  flex-shrink: 0;
+  padding: 16px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.cal-title {
+  font-size: 15px;
+  color: #F0F4F8;
+}
+
+.cal-nav-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #F0F4F8;
+  font-size: 16px;
+  line-height: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.cal-nav-btn:hover {
+  background: rgba(79, 195, 247, 0.3);
+}
+
+.cal-weekdays,
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.cal-weekdays {
+  margin-bottom: 6px;
+}
+
+.cal-weekdays span {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(240, 244, 248, 0.5);
+  padding: 4px 0;
+}
+
+.cal-grid {
+  gap: 4px;
+}
+
+.cal-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #F0F4F8;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.cal-cell:hover:not(.empty) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cal-cell.empty {
+  cursor: default;
+}
+
+.cal-cell.today {
+  border-color: #4fc3f7;
+}
+
+.cal-cell.selected {
+  background: rgba(79, 195, 247, 0.25);
+}
+
+.cal-dot {
+  position: absolute;
+  bottom: 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #4fc3f7;
+}
+
+/* 右栏：选中日详情 */
+.cal-right {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.cal-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.cal-detail-title {
+  font-size: 15px;
+  color: #F0F4F8;
+}
+
+.cal-edit-btn {
+  border: 1px solid rgba(79, 195, 247, 0.4);
+  background: rgba(79, 195, 247, 0.2);
+  color: #4fc3f7;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.cal-edit-btn:hover {
+  background: rgba(79, 195, 247, 0.3);
+}
+
+.cal-todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cal-todo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+  color: #F0F4F8;
+}
+
+.cal-todo-item input[type='checkbox'] {
+  -webkit-app-region: no-drag;
+}
+
+.cal-todo-item.done .cal-todo-text {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.cal-empty {
+  list-style: none;
+  color: rgba(240, 244, 248, 0.4);
+  font-size: 13px;
+  text-align: center;
+  margin-top: 24px;
+}
