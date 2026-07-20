@@ -9,15 +9,17 @@ import { showMainWindow, hideMainWindow, openPanel } from './windowManager';
 let tray: Tray | null = null;
 
 export function createTray() {
-  // 打包后图标在 .vite/build/assets/icon/，与 main 同目录；开发时在项目根 assets/
+  // macOStra 图标用 ASCII 文件名，避免中文路径问题
+  const iconFile = process.platform === 'darwin' ? 'tray.png' : '苦瓜.png';
   const iconPath = path.join(
     app.isPackaged ? __dirname : path.join(__dirname, '../..'),
-    'assets/icon/苦瓜.png',
+    `assets/icon/${iconFile}`,
   );
   
-  // 兼容 macOS 的模板图像（自动适配深色模式）
   const icon = nativeImage.createFromPath(iconPath);
+
   if (process.platform === 'darwin') {
+    // macOS 菜单栏图标需要缩小到 16x16，并设为模板图（自动适配深色模式）
     icon.setTemplateImage(true);
   }
 
@@ -58,11 +60,7 @@ export function createTray() {
   // macOS 点击托盘图标切换显示/隐藏
   if (process.platform === 'darwin') {
     tray.on('click', () => {
-        // 简单的切换逻辑，或者统一调用 show
         showMainWindow();
     });
   }
-  tray.on('click', () => {
-    showMainWindow();
-  });
 }

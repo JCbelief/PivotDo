@@ -19,4 +19,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   getMainWindowSize: () => ipcRenderer.invoke('window:get-main-size'),
   setMainWindowSize: (width: number, height: number) =>
     ipcRenderer.invoke('window:set-main-size', width, height),
+  // 开机自启
+  getAutoLaunch: () => ipcRenderer.invoke('app:get-auto-launch'),
+  setAutoLaunch: (enable: boolean) => ipcRenderer.invoke('app:set-auto-launch', enable),
 });

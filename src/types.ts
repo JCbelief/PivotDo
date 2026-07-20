@@ -24,6 +24,9 @@ export interface ElectronAPI {
   // 主窗口尺寸
   getMainWindowSize: () => Promise<{ width: number; height: number } | null>;
   setMainWindowSize: (width: number, height: number) => Promise<void>;
+  // 开机自启
+  getAutoLaunch: () => Promise<boolean>;
+  setAutoLaunch: (enable: boolean) => Promise<void>;
 }
 
 declare global {

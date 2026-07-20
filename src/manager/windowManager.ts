@@ -41,7 +41,7 @@ export function createMainWindow() {
   const y = currentDisplay.bounds.y + workAreaHeight - dynamicHeight - margin;
   
   mainWindow = new BrowserWindow({
-    icon: path.join(assetsBase, 'assets/icon/苦瓜.png'),
+    icon: path.join(assetsBase, 'assets/icon/tray.png'),
     width: dynamicWidth,
     height: dynamicHeight,
     x,
@@ -53,7 +53,7 @@ export function createMainWindow() {
     },
     frame: false,
     skipTaskbar: true,
-    minWidth: 300,
+    minWidth: 400,
     minHeight: 450,
     transparent: true,
     show: false, // 先不显示，加载完再显示体验更好
@@ -139,6 +139,14 @@ export function registerWindowIpcHandlers() {
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.setSize(width, height);
     }
+  });
+
+  // 开机自启
+  ipcMain.handle('app:get-auto-launch', () => {
+    return app.getLoginItemSettings().openAtLogin;
+  });
+  ipcMain.handle('app:set-auto-launch', (_e, enable: boolean) => {
+    app.setLoginItemSettings({ openAtLogin: enable });
   });
 }
 //#endregion

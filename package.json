@@ -1,7 +1,7 @@
 {
   "name": "pivotdo",
   "productName": "pivotdo",
-  "version": "1.0.4",
+  "version": "1.0.6",
   "description": "PivotStudio first app PivotDo",
   "main": ".vite/build/main.js",
   "private": true,
